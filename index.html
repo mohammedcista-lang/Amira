@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf4fb">
+<meta name="description" content="مساحة أميرة الخاصة للقراءة والموسيقى والتعلّم وكلمات من القلب.">
+<title>مساحة أميرة | طالبة القانون ⚖️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --blue:#65a9d8;--blue-dark:#347eae;--blue-deep:#245b80;
+ --ink:#263746;--muted:#71808d;--line:#dce8f0;
+ --paper:#fff;--soft:#f2f7fb;--shadow:0 16px 42px rgba(48,91,120,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:"Cairo",system-ui,sans-serif;color:var(--ink);
+ background:radial-gradient(circle at 8% 8%,#dceefa 0,transparent 32%),
+ radial-gradient(circle at 92% 18%,#e8edf2 0,transparent 30%),
+ linear-gradient(145deg,#f8fbfd,#edf3f7 55%,#f7fafc);overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #83bde2;outline-offset:3px}
+.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floaty{position:absolute;bottom:-50px;opacity:.2;animation:floatUp linear infinite;color:#6d9fbe}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.wrap{position:relative;z-index:1;width:min(100% - 24px,760px);margin:auto;padding:15px 0 30px}
+.hero{text-align:center;padding:22px 12px 18px}
+.eyebrow{display:inline-block;padding:6px 13px;border:1px solid #d5e6f1;background:#f8fcff;border-radius:99px;color:var(--blue-deep);font-size:12px;font-weight:800}
+.hero-mark{font-size:49px;line-height:1.3;filter:drop-shadow(0 8px 15px #75acd655);margin:7px 0}
+h1{font-size:clamp(25px,5vw,36px);margin:5px 0;color:#294c66;font-weight:800}
+.hero p{margin:7px auto 0;max-width:560px;line-height:2;color:var(--muted);font-size:14px}
+.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:7px;background:#ffffffd9;border:1px solid #fff;border-radius:20px;box-shadow:var(--shadow);margin:12px 0 18px;backdrop-filter:blur(12px)}
+.nav button{border:0;border-radius:14px;padding:11px 5px;background:transparent;color:#647787;font-size:12px;font-weight:800;transition:.2s}
+.nav button.active{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:white;box-shadow:0 7px 16px #4b91bd3b}
+.panel{display:none;background:rgba(255,255,255,.93);border:1px solid #fff;border-radius:24px;padding:clamp(16px,4vw,25px);box-shadow:var(--shadow);margin-bottom:16px;backdrop-filter:blur(12px)}
+.panel.active{display:block;animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.panel h2{font-size:20px;margin:0 0 7px}
+.sub{font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 15px}
+.btn{border:0;border-radius:14px;padding:12px 15px;color:white;background:linear-gradient(135deg,var(--blue),var(--blue-dark));font-weight:800;box-shadow:0 7px 16px #4b91bd33;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.secondary{background:linear-gradient(135deg,#8799a8,#657989)}
+.btn.soft{background:#edf6fc;color:#2d709d;border:1px solid #d5e8f4;box-shadow:none}
+.btn.full{width:100%;margin-top:12px}
+.status{background:#eff7fc;border:1px solid #d8eaf5;color:#356d91;padding:11px;border-radius:14px;font-size:13px;font-weight:700;text-align:center;margin:12px 0;line-height:1.9}
+.tiny-note{font-size:11px;color:var(--muted);line-height:1.9;margin-top:12px}
+.list{display:grid;gap:9px}
+.list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;background:#f9fcfe;border:1px solid var(--line);border-radius:15px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:800;transition:.2s}
+.list-item:hover{border-color:#9bc8e2;transform:translateY(-1px)}
+.list-item small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.arrow{color:var(--blue-dark);white-space:nowrap;font-size:12px}
+.player{padding:18px;border:1px solid #dce8f0;border-radius:20px;background:linear-gradient(145deg,#fff,#f1f7fb);text-align:center}
+.disc{width:86px;height:86px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:radial-gradient(circle,#fff 0 15%,#b9d9ed 16% 30%,#8ea9bb 31% 55%,#d5e8f4 56%);box-shadow:0 8px 20px #648da52b}
+.disc.playing{animation:spin 5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.track-title{font-weight:800;font-size:16px}.track-artist{color:var(--muted);font-size:12px;margin-top:3px}
+.time-row{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:5px}
+.progress{width:100%;accent-color:var(--blue-dark);cursor:pointer;margin:12px 0 2px}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}
+.icon-btn{width:42px;height:42px;border:0;border-radius:50%;background:#e8f1f7;color:#376783;font-size:18px}
+.icon-btn.main{width:54px;height:54px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue-dark));font-size:21px}
+.playlist{display:grid;gap:8px;margin-top:14px}
+.track{display:flex;align-items:center;justify-content:space-between;text-align:right;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#f9fcfe;color:var(--ink);font-size:13px;font-weight:700}
+.track.active{border-color:#83b8d9;background:#edf7fd;color:#2e709b}
+.message-card{text-align:center;border-radius:20px;padding:25px 19px;background:linear-gradient(145deg,#f0f8fd,#e8eef3);border:1px solid #d9e8f1;line-height:2.3;font-size:16px;font-weight:700;min-height:170px;display:grid;place-items:center;white-space:pre-line}
+.message-icon{font-size:38px;margin-bottom:10px}
+.poem{margin:18px 0 8px;padding:19px;border-right:4px solid #78afd2;border-radius:15px;background:#ffffffb3;text-align:center;color:#637c8d;line-height:2.2;font-size:13px}
+footer{text-align:center;color:#8093a1;font-size:12px;padding:14px;line-height:2}
+.lock{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#eaf5fced,#e8edf3ef);backdrop-filter:blur(16px)}
+.lock-card{width:min(100%,390px);padding:28px 23px;text-align:center;background:#ffffffed;border:1px solid #fff;border-radius:27px;box-shadow:0 25px 70px #54758b26}
+.lock-card h2{margin:0 0 7px;font-size:21px}.lock-card p{font-size:13px;line-height:1.9;color:var(--muted)}
+.lock-input{width:100%;padding:13px 15px;border:1px solid #d6e5ef;border-radius:13px;background:#f8fcff;text-align:center;margin:9px 0 3px}
+.error{min-height:22px;color:#b63d50;font-size:12px;margin-top:8px}.hidden{display:none!important}
+.quiz-progress{height:8px;border-radius:99px;overflow:hidden;background:#e8eff4;margin:12px 0 18px}
+.quiz-progress-bar{width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-dark));transition:width .3s}
+.quiz-question{font-size:17px;font-weight:800;line-height:2;margin:16px 0}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{width:100%;border:1px solid #dce8f0;background:#f9fcfe;color:var(--ink);padding:13px;border-radius:14px;text-align:right;font-weight:700;line-height:1.8}
+.quiz-option:disabled{cursor:default;opacity:1}
+.quiz-option.correct{border-color:#69b88a;background:#e9f9ef;color:#216b3e}
+.quiz-option.wrong{border-color:#e99b9b;background:#fff0f0;color:#a42f3d}
+.quiz-score{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#376d91}
+.quiz-result{text-align:center;padding:20px 12px;line-height:2}
+@media(max-width:430px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nav button{font-size:13px}.wrap{width:min(100% - 18px,760px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="floaties" id="floaties" aria-hidden="true"></div>
+<div class="lock" id="lockScreen">
+ <div class="lock-card">
+  <div class="hero-mark">⚖️</div>
+  <span class="eyebrow">مساحتك الخاصة يا أميرة</span>
+  <h2>أهلاً بيكِ في ركنك الهادئ 💙</h2>
+  <p>مكان صغير للراحة والقراءة والموسيقى والتعلّم. خدي نفس عميق وخلي الدنيا برة شوية.</p>
+  <form id="loginForm">
+   <input class="lock-input" id="passInput" type="password" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر" required>
+   <button class="btn full" type="submit">افتحي مساحتك ✨</button>
+  </form>
+  <div class="error" id="errorMsg" role="status" aria-live="polite"></div>
+  <p class="tiny-note">مساحة صغيرة معمولة بمحبة واهتمام 💙</p>
+ </div>
+</div>
+<main class="wrap hidden" id="mainContent">
+<header class="hero">
+ <span class="eyebrow">ركن صغير معمول بمحبة 💙</span>
+ <div class="hero-mark">⚖️</div>
+ <h1>مساحة أميرة</h1>
+ <p>يا أميرة، دي مساحتك الخاصة. خدي فيها وقتك، اقرئي، اسمعي الحاجات البتحبيها، واختبري معلوماتك القانونية خطوة خطوة. عسى أيامك تكون خفيفة وأحلامك قريبة. 🌿</p>
+</header>
+<nav class="nav" aria-label="أقسام الموقع">
+ <button class="active" data-section="quizSec">⚖️ التحدي القانوني</button>
+ <button data-section="bookSec">📚 الكتب</button>
+ <button data-section="musicSec">🎵 الأغاني</button>
+ <button data-section="msgSec">💌 من قلبي ليكِ</button>
+</nav>
+
+<section class="panel active" id="quizSec">
+ <h2>⚖️ تحدّي أميرة القانون</h2>
+ <p class="sub">50 سؤالاً في مبادئ القانون ومفاهيمه الأساسية، مناسبة كبداية لطالبة سنة أولى. كل جولة فيها 10 أسئلة عشوائية، ومع كل إجابة تفسير مبسّط.</p>
+ <div class="quiz-score"><span id="quizCounter">السؤال 1 من 10</span><span>⭐ النقاط: <span id="quizScore">0</span></span></div>
+ <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+ <div id="quizArea">
+  <div class="quiz-question" id="quizQuestion">جاهزة يا أستاذة أميرة المستقبل؟ 💙</div>
+  <div class="quiz-options" id="quizOptions"></div>
+  <div class="status" id="quizFeedback" role="status" aria-live="polite">اضغطي على زر البداية عشان نبدأ التحدي.</div>
+  <button class="btn full" id="quizStartBtn">ابدئي التحدي ⚖️</button>
+  <button class="btn full hidden" id="quizNextBtn">السؤال البعده ➜</button>
+ </div>
+ <p class="tiny-note">المحتوى تعليمي وتمهيدي عام، وليس استشارة قانونية. تختلف القوانين والإجراءات من دولة لأخرى، لذلك ارجعي دائماً للمراجع والتشريعات المعتمدة في بلد الدراسة.</p>
+</section>
+
+<section class="panel" id="bookSec">
+ <h2>📚 مكتبة أميرة الهادئة</h2>
+ <p class="sub">اختاري كتاباً لفتحه في تبويب جديد. ارفعي ملفات PDF في نفس مجلد الموقع وبالأسماء المكتوبة هنا، ويمكنك استبدالها بكتب القانون لاحقاً.</p>
+ <div class="list">
+  <a class="list-item" href="./lanak.pdf#view=FitH" target="_blank" rel="noopener"><span>📖 كتاب لأنك الله<small>قراءة وتأمل</small></span><span class="arrow">افتحي الكتاب ↗</span></a>
+  <a class="list-item" href="./ahobak.pdf#view=FitH" target="_blank" rel="noopener"><span>💙 كتاب أحبك وكفى<small>صفحات هادئة</small></span><span class="arrow">افتحي الكتاب ↗</span></a>
+  <a class="list-item" href="./azazil.pdf#view=FitH" target="_blank" rel="noopener"><span>📘 رواية عزازيل<small>وقت خاص للقراءة</small></span><span class="arrow">افتحي الكتاب ↗</span></a>
+  <a class="list-item" href="./quran.pdf#view=FitH" target="_blank" rel="noopener"><span>🌿 القرآن الكريم<small>قراءة وطمأنينة</small></span><span class="arrow">افتحي الكتاب ↗</span></a>
+  <a class="list-item" href="./TheQuran.pdf#view=FitH" target="_blank" rel="noopener"><span>📗 The Quran<small>نسخة أخرى من المصحف</small></span><span class="arrow">افتحي الكتاب ↗</span></a>
+ </div>
+ <p class="tiny-note">لو كتاب ما فتح، راجعي اسم الملف وحالة الأحرف في GitHub. أسماء الملفات لازم تطابق الروابط حرفياً.</p>
+</section>
+
+<section class="panel" id="musicSec">
+ <h2>🎵 أغاني الحب والروقان</h2>
+ <p class="sub">اختاري أغنية من القائمة. المتصفح ممكن يحتاج أول ضغطة منك قبل السماح بالصوت.</p>
+ <div class="player">
+  <div class="disc" id="disc">🎶</div>
+  <div class="track-title" id="playerTitle">اختاري أغنية من القائمة</div>
+  <div class="track-artist" id="playerArtist">قائمة أميرة الخاصة 💙</div>
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <input class="progress" id="progressRange" type="range" min="0" max="1000" value="0" aria-label="تقدم الأغنية">
+  <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+  <div class="player-controls">
+   <button class="icon-btn" id="prevBtn" aria-label="الأغنية السابقة">⏮</button>
+   <button class="icon-btn main" id="playPauseBtn" aria-label="تشغيل">▶</button>
+   <button class="icon-btn" id="nextBtn" aria-label="الأغنية التالية">⏭</button>
+  </div>
+  <div class="status" id="audioStatus" role="status" aria-live="polite">اختاري أغنية للبدء 🎧</div>
+ </div>
+ <div class="playlist" id="playlist">
+  <button class="track" data-track="0"><span>🎶 تامر حسني</span><span>▶</span></button>
+  <button class="track" data-track="1"><span>🎵 لما تكوني</span><span>▶</span></button>
+  <button class="track" data-track="2"><span>💙 شيرين عبد الوهاب</span><span>▶</span></button>
+  <button class="track" data-track="3"><span>🌟 أحمد سعد</span><span>▶</span></button>
+ </div>
+</section>
+
+<section class="panel" id="msgSec">
+ <h2>💌 من قلبي ليكِ</h2>
+ <p class="sub">كلمة واحدة، لكنها طالعة من قلبي ليكِ يا أميرة. 💙</p>
+ <div class="message-card">
+  <div><div class="message-icon">💙</div><div>عارفة يا أميرة؟<br>بقيت أحب وجودك وضحكتك وتفاصيلك الصغيرة، وبحب الإحساس البجيني معاك، وعارف إني مبسوط إنك بقيتي جزء من حياتي، فحبيت أقول: يا أميرة، أنا بحبك ❤️</div></div>
+ </div>
+</section>
+
+<div class="poem">
+ يا أميرة، خلي الطموح في دربك نور<br>
+ وخلي العلم في قلبك يكبر كل يوم<br>
+ ربنا يكتب ليكِ الخير والراحة والسرور 💙
+</div>
+<footer>صُنع بكل محبة لأميرة ♥️<br><span>خدي راحتك، المساحة دي ليكِ.</span></footer>
+</main>
+
+<script>
+"use strict";
+const PASSWORD="amira8/26";
+const $=id=>document.getElementById(id);
+
+/* تسجيل الدخول */
+$("loginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if($("passInput").value.trim()===PASSWORD){
+  $("lockScreen").classList.add("hidden");
+  $("mainContent").classList.remove("hidden");
+  $("errorMsg").textContent="";
+  drawQuizWelcome();
+ }else{
+  $("errorMsg").textContent="كلمة السر ما صحيحة، جرّبي تاني 💙";
+  $("passInput").select();
+ }
+});
+
+/* التنقل بين الأقسام */
+document.querySelectorAll(".nav button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".nav button").forEach(btn=>btn.classList.toggle("active",btn===button));
+  document.querySelectorAll(".panel").forEach(panel=>panel.classList.toggle("active",panel.id===button.dataset.section));
+ });
+});
+
+/* الخلفية المتحركة */
+const floaties=$("floaties");
+["✦","♡","⚖","✧","♡","✦","◇"].forEach((symbol,i)=>{
+ const el=document.createElement("span");el.className="floaty";el.textContent=symbol;
+ el.style.left=(5+i*14)+"%";el.style.animationDuration=(13+i*2)+"s";
+ el.style.animationDelay=(-i*2.1)+"s";el.style.fontSize=(15+(i%3)*8)+"px";floaties.appendChild(el);
+});
+
+/* مشغل الأغاني */
+const tracks=[
+ {src:"Tamerd.mp3",title:"تامر حسني",artist:"قائمة أميرة الخاصة ♥️"},
+ {src:"Lmatkony.mp3",title:"لما تكوني",artist:"أغنية رومانسية ✨"},
+ {src:"Sherine.mp3",title:"شيرين عبد الوهاب",artist:"مشاعر 🌿"},
+ {src:"Ahmedsaad.mp3",title:"أحمد سعد",artist:"أغنية حب 🌟"}
+];
+const audio=$("audioPlayer");let trackIndex=-1;
+function formatTime(seconds){
+ if(!Number.isFinite(seconds)||seconds<0)return "0:00";
+ return `${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,"0")}`;
+}
+function updateTrackUI(){
+ document.querySelectorAll(".track").forEach((el,i)=>el.classList.toggle("active",i===trackIndex));
+ $("playerTitle").textContent=trackIndex<0?"اختاري أغنية من القائمة":tracks[trackIndex].title;
+ $("playerArtist").textContent=trackIndex<0?"قائمة أميرة الخاصة 💙":tracks[trackIndex].artist;
+}
+async function selectTrack(index,autoplay=true){
+ trackIndex=(index+tracks.length)%tracks.length;audio.src=tracks[trackIndex].src;audio.load();updateTrackUI();
+ $("progressRange").value=0;$("currentTime").textContent="0:00";$("duration").textContent="0:00";
+ $("audioStatus").textContent="جاري تحميل الأغنية…";
+ if(autoplay){try{await audio.play()}catch(error){$("audioStatus").textContent="تعذّر التشغيل. تأكدي من وجود ملف MP3 واسمه الصحيح."}}
+}
+$("playlist").addEventListener("click",e=>{
+ const button=e.target.closest("[data-track]");if(button)selectTrack(Number(button.dataset.track));
+});
+$("playPauseBtn").addEventListener("click",async()=>{
+ if(trackIndex<0){selectTrack(0);return}
+ if(audio.paused){try{await audio.play()}catch(error){$("audioStatus").textContent="تعذّر التشغيل. راجعي اسم ملف الأغنية."}}
+ else audio.pause();
+});
+$("nextBtn").addEventListener("click",()=>selectTrack(trackIndex<0?0:trackIndex+1));
+$("prevBtn").addEventListener("click",()=>{
+ if(trackIndex>=0&&audio.currentTime>3){audio.currentTime=0;return}
+ selectTrack(trackIndex<0?0:trackIndex-1);
+});
+audio.addEventListener("play",()=>{
+ $("playPauseBtn").textContent="Ⅱ";$("playPauseBtn").setAttribute("aria-label","إيقاف مؤقت");
+ $("disc").classList.add("playing");$("audioStatus").textContent="الأغنية شغالة 🎶";
+});
+audio.addEventListener("pause",()=>{
+ $("playPauseBtn").textContent="▶";$("playPauseBtn").setAttribute("aria-label","تشغيل");$("disc").classList.remove("playing");
+});
+audio.addEventListener("loadedmetadata",()=>{$("duration").textContent=formatTime(audio.duration)});
+audio.addEventListener("timeupdate",()=>{
+ $("currentTime").textContent=formatTime(audio.currentTime);
+ if(Number.isFinite(audio.duration)&&audio.duration>0&&!$("progressRange").matches(":active"))
+  $("progressRange").value=String(Math.round(audio.currentTime/audio.duration*1000));
+});
+$("progressRange").addEventListener("input",()=>{
+ if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number($("progressRange").value)/1000*audio.duration;
+});
+audio.addEventListener("ended",()=>selectTrack(trackIndex+1));
+audio.addEventListener("error",()=>{
+ if(trackIndex>=0)$("audioStatus").textContent=`تعذّر تحميل ${tracks[trackIndex].src}. راجعي اسم الملف ومكانه.`;
+});
+
+/* تحدي مبادئ القانون: 50 سؤالاً تمهيدياً */
+const quizQuestions=[
+{q:"ما المقصود بالقانون بصورة عامة؟",o:["مجموعة قواعد تنظّم سلوك الأفراد في المجتمع","آراء شخصية غير ملزمة","عادات الأسرة فقط","نصائح أخلاقية اختيارية"],a:0,e:"القانون يتكون من قواعد عامة تنظم العلاقات والسلوك، وتكون ملزمة وفق نظام الدولة."},
+{q:"ما الغاية الأساسية من وجود القانون؟",o:["زيادة الخلافات","تنظيم المجتمع وحماية الحقوق وتحقيق الاستقرار","إلغاء الحريات كلها","استبدال الأخلاق"],a:1,e:"يساعد القانون على تنظيم العلاقات وحماية الحقوق وتسوية النزاعات."},
+{q:"ما المقصود بالقاعدة القانونية؟",o:["قاعدة عامة ومجردة وملزمة تنظّم سلوكاً اجتماعياً","رأي فردي","وعد بين صديقين دائماً","قاعدة رياضية"],a:0,e:"تتميز القاعدة القانونية عادةً بالعمومية والتجريد والإلزام."},
+{q:"ماذا تعني صفة العموم في القاعدة القانونية؟",o:["أنها تخص شخصاً واحداً باسمه","أنها تطبق على كل من تتوافر فيه شروطها","أنها لا تطبق أبداً","أنها تخص الموظفين فقط"],a:1,e:"العموم يعني توجيه القاعدة إلى فئة أو حالات محددة بالصفات لا بالأسماء."},
+{q:"ماذا تعني صفة التجريد في القاعدة القانونية؟",o:["أنها تصاغ لحالة مستقبلية أو نوع من الوقائع دون شخص بعينه","أنها سرية","أنها بلا معنى","أنها تطبق مرة واحدة فقط"],a:0,e:"التجريد يعني أن القاعدة لا تستهدف شخصاً محدداً، بل كل من تنطبق عليه شروطها."},
+{q:"ما المقصود بإلزام القاعدة القانونية؟",o:["يجوز تجاهلها دائماً","يترتب على مخالفتها جزاء تقرره السلطة المختصة","تطبق بالنصيحة فقط","لا يعرفها أحد"],a:1,e:"الإلزام يعني أن احترام القاعدة ليس اختيارياً، وأن مخالفتها قد تؤدي إلى جزاء قانوني."},
+{q:"أي مما يلي يعد مصدراً رسمياً شائعاً للقانون؟",o:["التشريع","الشائعات","الإعلانات التجارية","الأذواق الشخصية"],a:0,e:"التشريع من المصادر الرسمية الأساسية في كثير من الأنظمة القانونية."},
+{q:"ما المقصود بالتشريع؟",o:["قواعد تصدرها سلطة مختصة وفق إجراءات محددة","كل ما يكتبه الأفراد في مذكراتهم","الأعراف العائلية فقط","الأحكام الأخلاقية"],a:0,e:"التشريع هو سن قواعد قانونية مكتوبة بواسطة جهة تملك الاختصاص وباتباع الإجراءات المقررة."},
+{q:"ما المقصود بالعرف؟",o:["اعتياد الناس سلوكاً معيناً مع الشعور بإلزامه قانونياً","تصرف يحدث مرة واحدة","قرار شخصي من طالب","نص في كتاب أدبي"],a:0,e:"العرف يقوم عادةً على ركن مادي هو الاعتياد وركن معنوي هو الاعتقاد بالإلزام."},
+{q:"ما المقصود بالقضاء؟",o:["الفصل في المنازعات وتطبيق القانون بواسطة المحاكم","كتابة الأخبار","إدارة الشركات","سن العادات الاجتماعية"],a:0,e:"القضاء وظيفة الفصل في الخصومات وتطبيق القواعد القانونية على الوقائع."},
+{q:"أي فرع ينظم علاقة الدولة بالأفراد عندما تتصرف بصفتها صاحبة سلطة عامة؟",o:["القانون العام","القانون الخاص","قانون الأسرة فقط","القانون التجاري فقط"],a:0,e:"القانون العام ينظم الدولة وسلطاتها وعلاقاتها عندما تظهر بصفتها صاحبة سيادة."},
+{q:"أي فرع ينظم غالباً العلاقات بين الأفراد على أساس المساواة القانونية؟",o:["القانون الخاص","القانون الدستوري","القانون الإداري حصراً","القانون الدولي العام"],a:0,e:"القانون الخاص ينظم العلاقات بين الأشخاص، مثل كثير من مسائل العقود والمعاملات."},
+{q:"ما موضوع القانون الدستوري بصورة أساسية؟",o:["تنظيم شكل الدولة والسلطات والحقوق الأساسية","تنظيم وصفات الطعام","تنظيم المباريات","تحديد أسعار السلع فقط"],a:0,e:"القانون الدستوري يدرس نظام الحكم والسلطات العامة والحقوق والحريات الأساسية."},
+{q:"ما الموضوع الأساسي للقانون الإداري؟",o:["تنظيم نشاط الإدارة العامة وعلاقتها بالأفراد","تنظيم الزواج فقط","تنظيم الملكية الفكرية حصراً","تنظيم العلاقات العائلية"],a:0,e:"القانون الإداري ينظم الإدارة العامة ووسائلها وقراراتها ورقابة مشروعيتها."},
+{q:"ما الذي ينظمه القانون الجنائي؟",o:["الجرائم والعقوبات أو التدابير المقررة لها","البيع والشراء فقط","الميراث وحده","قواعد اللغة"],a:0,e:"القانون الجنائي يحدد الأفعال المجرّمة والجزاءات المقررة لها وفق القانون."},
+{q:"ما المقصود بالقانون المدني غالباً؟",o:["تنظيم جانب كبير من علاقات الأفراد الخاصة","تنظيم القوات المسلحة فقط","تنظيم الانتخابات حصراً","تنظيم العلاقات الدبلوماسية فقط"],a:0,e:"القانون المدني يتناول موضوعات مثل الالتزامات والعقود والحقوق العينية، بحسب النظام القانوني."},
+{q:"ما موضوع القانون التجاري؟",o:["الأعمال التجارية والتجار والشركات وبعض المعاملات التجارية","العقوبات الجنائية فقط","تنظيم السلطات الدستورية","قواعد المرور فقط"],a:0,e:"القانون التجاري ينظم النشاط التجاري وما يتصل به من معاملات وأشخاص."},
+{q:"ما المقصود بالشخص الطبيعي في القانون؟",o:["الإنسان","الشركة فقط","المؤسسة العامة فقط","الجمعية فقط"],a:0,e:"الشخص الطبيعي هو الإنسان الذي يعترف له القانون بالشخصية القانونية."},
+{q:"ما المقصود بالشخص الاعتباري؟",o:["كيان يعترف له القانون بشخصية مستقلة مثل الشركة","إنسان بالغ فقط","موظف حكومي فقط","اسم مستعار"],a:0,e:"الشخص الاعتباري كيان قانوني مستقل قد تكون له ذمة مالية وحقوق والتزامات."},
+{q:"ما المقصود بالأهلية القانونية؟",o:["صلاحية الشخص لاكتساب الحقوق وتحمل الالتزامات أو مباشرتها","المعرفة العامة فقط","القدرة على القراءة","الوظيفة التي يشغلها الشخص"],a:0,e:"تتناول الأهلية صلاحية الشخص لاكتساب الحقوق وممارسة التصرفات القانونية، وتختلف أحكامها بحسب القانون."},
+{q:"ما المقصود بالحق؟",o:["مصلحة أو سلطة يحميها القانون لشخص","رغبة لا يعترف بها أي نظام","عقوبة فقط","واجب على الدولة حصراً"],a:0,e:"الحق مصلحة أو سلطة يقرها القانون ويحميها لصاحبها."},
+{q:"ما المقصود بالالتزام؟",o:["رابطة قانونية يكون بموجبها شخص مطالباً بأداء لمصلحة آخر","رغبة شخصية غير ملزمة","مجرد نصيحة","حق بلا طرف آخر"],a:0,e:"الالتزام رابطة قانونية قد يكون محلها إعطاء شيء أو القيام بعمل أو الامتناع عن عمل."},
+{q:"أي مما يلي مثال على عقد؟",o:["اتفاق إرادتين أو أكثر لإنشاء أثر قانوني","فكرة لم يخبر بها صاحبها أحداً","حلم أثناء النوم","رأي في فيلم"],a:0,e:"العقد يقوم على توافق الإرادات بقصد ترتيب أثر قانوني، وفق شروط القانون."},
+{q:"ما المقصود بالإيجاب في تكوين العقد؟",o:["عرض جازم للتعاقد يتضمن العناصر الأساسية","رفض العرض","تنفيذ العقوبة","إنهاء الخصومة"],a:0,e:"الإيجاب عرض يعبر عن إرادة صاحبه في إبرام العقد عند قبول الطرف الآخر."},
+{q:"ما المقصود بالقبول؟",o:["موافقة مطابقة للإيجاب","مجرد الصمت في كل الحالات","رفض التعاقد","تقديم شكوى"],a:0,e:"القبول هو التعبير عن الموافقة على الإيجاب، ويجب أن يطابقه وفق القواعد المطبقة."},
+{q:"ما المقصود بالبطلان في التصرف القانوني؟",o:["جزاء يترتب على تخلف شرط جوهري وفق القانون","زيادة قيمة العقد","تجديد العقد تلقائياً","تغيير عنوان المستند"],a:0,e:"البطلان جزاء قانوني قد يلحق التصرف عند مخالفة شروط صحته، وتختلف آثاره بحسب نوعه."},
+{q:"ما المقصود بالتعويض؟",o:["جبر الضرر وفق الشروط القانونية","مكافأة عشوائية","عقوبة سجن دائماً","إلغاء جميع الحقوق"],a:0,e:"التعويض يهدف عادةً إلى جبر الضرر الذي ثبتت مسؤوليّة شخص عنه."},
+{q:"ما المقصود بالمسؤولية المدنية؟",o:["التزام الشخص بجبر ضرر تسبب فيه وفق شروط القانون","تولي منصب حكومي","الحق في التصويت","التحقيق الجنائي فقط"],a:0,e:"تقوم المسؤولية المدنية عند توافر شروطها، وقد يترتب عليها التعويض."},
+{q:"ما المقصود بالمسؤولية الجنائية؟",o:["تحمل الشخص تبعة فعل يعد جريمة وفق القانون","مسؤولية إدارة متجر","الالتزام بسداد دين مدني فقط","مسؤولية أخلاقية لا أكثر"],a:0,e:"المسؤولية الجنائية تتعلق بنسبة جريمة إلى شخص وفق أركانها وضمانات المحاكمة."},
+{q:"ما المبدأ الذي يعني أن المتهم لا يعد مداناً قبل ثبوت إدانته وفق القانون؟",o:["قرينة البراءة","العقوبة الفورية","المسؤولية المفترضة دائماً","سرية التشريع"],a:0,e:"قرينة البراءة ضمانة أساسية، وتظل قائمة حتى تثبت الإدانة بحكم وفق الإجراءات القانونية."},
+{q:"ما المقصود بمبدأ شرعية الجرائم والعقوبات؟",o:["لا جريمة ولا عقوبة إلا بنص قانوني سابق","يجوز تجريم أي فعل بعد وقوعه","العقوبة يحددها أي فرد","لا حاجة إلى نصوص"],a:0,e:"المبدأ يحمي الأفراد من التجريم والعقاب الاعتباطي، مع مراعاة قواعد النظام القانوني."},
+{q:"ما المقصود بحق الدفاع؟",o:["حق الشخص في عرض أقواله وأدلته والاستعانة بالدفاع وفق القانون","حق القاضي في تجاهل الأطراف","منع المتهم من الكلام","إلغاء المحاكمة"],a:0,e:"حق الدفاع من ضمانات المحاكمة العادلة ويتيح الرد على الادعاءات وتقديم الحجج."},
+{q:"ما المقصود بالاختصاص القضائي؟",o:["سلطة المحكمة قانوناً في نظر نوع معين أو مكان معين من المنازعات","عدد موظفي المحكمة","مدة الدراسة الجامعية","مكان حفظ الكتب"],a:0,e:"الاختصاص يحدد المحكمة التي يخولها القانون نظر النزاع بحسب النوع أو القيمة أو المكان وغيرها."},
+{q:"ما المقصود بالدعوى القضائية؟",o:["وسيلة قانونية لعرض طلب أو حق على القضاء","اتفاق شفهي فقط","قرار إداري دائماً","عقوبة جنائية"],a:0,e:"الدعوى هي الطريق الإجرائي الذي يلجأ به صاحب الشأن إلى المحكمة لطلب الحماية القضائية."},
+{q:"ما المقصود بالحكم القضائي؟",o:["قرار تصدره المحكمة للفصل في مسألة معروضة عليها","رأي صحفي","عقد بين تاجرين","مذكرة طالب"],a:0,e:"الحكم القضائي يصدر عن جهة قضائية مختصة للفصل في طلب أو نزاع."},
+{q:"ما المقصود بالاستئناف بصورة عامة؟",o:["طريق طعن يطلب به عرض الحكم على محكمة أعلى وفق القانون","بدء دراسة جامعية","تسجيل شركة","تنفيذ عقد"],a:0,e:"الاستئناف طريق لمراجعة الحكم أمام درجة قضائية أعلى متى كان جائزاً ومستوفياً لشروطه."},
+{q:"ما المقصود بالتنفيذ؟",o:["وضع الحكم أو السند التنفيذي موضع التطبيق وفق الإجراءات القانونية","كتابة مشروع بحث","إصدار رأي غير ملزم","إلغاء القانون"],a:0,e:"التنفيذ يهدف إلى تحقيق ما قضى به الحكم أو ما تضمنه السند التنفيذي."},
+{q:"ما المقصود بالدليل أو الإثبات؟",o:["تقديم ما يساعد على إقناع المحكمة بصحة واقعة أو ادعاء","إبداء رأي بلا سند","كتابة عنوان القضية","تحديد أتعاب المحامي فقط"],a:0,e:"الإثبات هو إقامة الحجة على الوقائع المتنازع عليها بالوسائل التي يجيزها القانون."},
+{q:"أي مما يلي قد يعد وسيلة إثبات في أنظمة قانونية كثيرة؟",o:["المستندات والشهادة","التخمين وحده","الإشاعة وحدها","الانطباع الشخصي فقط"],a:0,e:"تختلف وسائل الإثبات وشروط قبولها، لكن المستندات والشهادة من الوسائل المعروفة."},
+{q:"ما المقصود بالقرينة القانونية؟",o:["استنتاج يقرره القانون من واقعة معلومة إلى واقعة أخرى","عقد بيع","عقوبة إدارية","رأي خبير بلا أساس"],a:0,e:"القرينة القانونية تربط بين واقعة ثابتة وواقعة مفترضة وفق ما يحدده القانون."},
+{q:"ما المقصود بحسن النية في التعاملات القانونية؟",o:["التصرف بصدق ونزاهة دون تحايل أو تعسف","إخفاء المعلومات دائماً","مخالفة العقد عمداً","استغلال الطرف الآخر"],a:0,e:"حسن النية معيار مهم في تنفيذ الالتزامات وممارسة الحقوق في أنظمة قانونية كثيرة."},
+{q:"ما المقصود بالتعسف في استعمال الحق؟",o:["استخدام الحق بطريقة غير مشروعة أو ضارة على نحو يحدده القانون","ممارسة الحق بصورة معتادة","التنازل عن الحق","اكتساب حق جديد"],a:0,e:"قد يمنع القانون استعمال الحق إذا تجاوز صاحبه الحدود المشروعة أو قصد الإضرار بالغير."},
+{q:"ما المقصود بالملكية؟",o:["حق قانوني يخول صاحبه سلطات على الشيء في حدود القانون","مجرد حيازة مؤقتة دائماً","حق التصويت","التزام جنائي"],a:0,e:"الملكية تمنح صاحبها سلطات مثل الاستعمال والاستغلال والتصرف، مع مراعاة القيود القانونية."},
+{q:"ما المقصود بالحق العيني؟",o:["سلطة مباشرة لشخص على شيء معين","مطالبة شخصية في ذمة مدين فقط","حق أدبي حصراً","واجب وظيفي"],a:0,e:"الحق العيني يرد مباشرة على شيء، مثل الملكية وبعض الحقوق المتفرعة عنها."},
+{q:"ما المقصود بالحق الشخصي؟",o:["رابطة تخول الدائن مطالبة المدين بأداء معين","سلطة مباشرة على كل أموال الناس","حق لا يقابله التزام","حق سياسي"],a:0,e:"الحق الشخصي يتيح للدائن مطالبة مدين محدد بأداء أو امتناع."},
+{q:"ما المقصود بالقانون الدولي العام؟",o:["القواعد التي تنظم العلاقات بين الدول وأشخاص القانون الدولي","قانون الشركات المحلية فقط","قانون الأسرة حصراً","قواعد المرور داخل مدينة"],a:0,e:"القانون الدولي العام ينظم العلاقات الدولية وموضوعات مثل المعاهدات والمسؤولية الدولية."},
+{q:"ما المقصود بالحق الدستوري؟",o:["حق أو حرية يقررها الدستور أو يحميها","امتياز تمنحه شركة خاصة","مكافأة دراسية","رأي اجتماعي"],a:0,e:"الدساتير تتضمن عادةً حقوقاً وحريات أساسية وتحدد ضمانات حمايتها."},
+{q:"لماذا يعد مبدأ الفصل بين السلطات مهماً؟",o:["لتوزيع وظائف الدولة والحد من تركّز السلطة","لإلغاء القضاء","لجمع كل السلطات في يد جهة واحدة","لمنع سن القوانين"],a:0,e:"الفصل بين السلطات يوزع الاختصاصات ويقيم آليات للرقابة والتوازن بحسب النظام الدستوري."},
+{q:"ما المقصود بسيادة القانون؟",o:["خضوع الجميع، أفراداً وسلطات، للقانون","خضوع الأفراد وحدهم للقانون","إعفاء المسؤولين من القانون","أن تكون القرارات بلا قواعد"],a:0,e:"سيادة القانون تعني أن ممارسة السلطة والحقوق تخضع لقواعد قانونية معلنة وتطبق بعدالة."},
+{q:"ما أهمية أخلاقيات مهنة القانون؟",o:["تعزيز النزاهة والسرية والاستقلال واحترام العدالة","تسهيل تضليل المحكمة","إفشاء أسرار الموكلين","تقديم المصالح الشخصية دائماً"],a:0,e:"الأخلاقيات المهنية تحمي الثقة في العدالة وتوجه سلوك العاملين في المجال القانوني."}
+];
+let quizQuestionsRound=[],quizIndex=0,quizPoints=0,quizAnswered=false;
+function drawQuizWelcome(){$("quizQuestion").textContent="جاهزة يا أستاذة أميرة المستقبل؟ 💙"}
+function startQuiz(){
+ quizQuestionsRound=[...quizQuestions].sort(()=>Math.random()-.5).slice(0,10);
+ quizIndex=0;quizPoints=0;quizAnswered=false;$("quizScore").textContent=quizPoints;
+ $("quizStartBtn").classList.add("hidden");$("quizNextBtn").classList.add("hidden");showQuizQuestion();
+}
+function showQuizQuestion(){
+ const question=quizQuestionsRound[quizIndex];quizAnswered=false;
+ $("quizCounter").textContent=`السؤال ${quizIndex+1} من ${quizQuestionsRound.length}`;
+ $("quizProgressBar").style.width=`${quizIndex/quizQuestionsRound.length*100}%`;
+ $("quizQuestion").textContent=question.q;$("quizOptions").innerHTML="";
+ $("quizFeedback").textContent="اختاري الإجابة الصحيحة يا أستاذة أميرة 🌿";
+ question.o.forEach((option,index)=>{
+  const button=document.createElement("button");button.type="button";button.className="quiz-option";button.textContent=option;
+  button.addEventListener("click",()=>answerQuestion(index));$("quizOptions").appendChild(button);
+ });
+ $("quizNextBtn").classList.add("hidden");
+}
+function answerQuestion(selectedIndex){
+ if(quizAnswered)return;quizAnswered=true;const question=quizQuestionsRound[quizIndex];
+ const buttons=[...$("quizOptions").querySelectorAll("button")];
+ buttons.forEach((button,index)=>{button.disabled=true;if(index===question.a)button.classList.add("correct")});
+ if(selectedIndex===question.a){quizPoints++;$("quizScore").textContent=quizPoints;$("quizFeedback").textContent="إجابة صحيحة! شطارة يا أميرة 💙 "+question.e}
+ else{buttons[selectedIndex].classList.add("wrong");$("quizFeedback").textContent="ما مشكلة، بنتعلم من كل سؤال 🌸 "+question.e}
+ $("quizProgressBar").style.width=`${(quizIndex+1)/quizQuestionsRound.length*100}%`;
+ $("quizNextBtn").textContent=quizIndex===quizQuestionsRound.length-1?"عرض النتيجة 🏆":"السؤال البعده ➜";
+ $("quizNextBtn").classList.remove("hidden");
+}
+function showQuizResult(){
+ const percentage=quizPoints*10;let message;
+ if(quizPoints>=9)message="ممتازة يا أستاذة أميرة! نتيجة قوية 👏💙";
+ else if(quizPoints>=7)message="شغل جميل جداً! واصلي القراءة والمراجعة 🌿";
+ else if(quizPoints>=5)message="بداية طيبة، ومع الممارسة حتزيد ثقتك ومعرفتك ⚖️";
+ else message="كل بداية محتاجة تدريب. راجعي التفسيرات وجربي مرة تانية 💪";
+ $("quizQuestion").textContent="خلص التحدي! 🎉";$("quizOptions").innerHTML="";$("quizFeedback").textContent="";
+ $("quizCounter").textContent="النتيجة النهائية";$("quizProgressBar").style.width="100%";
+ const result=document.createElement("div");result.className="quiz-result";
+ const heading=document.createElement("h3");heading.textContent=`${quizPoints} من 10`;
+ const percent=document.createElement("p");percent.textContent=`نسبة الإجابات الصحيحة: ${percentage}%`;
+ const details=document.createElement("p");details.textContent=message;result.append(heading,percent,details);
+ $("quizOptions").appendChild(result);$("quizNextBtn").classList.add("hidden");
+ $("quizStartBtn").textContent="جولة جديدة 🔄";$("quizStartBtn").classList.remove("hidden");
+}
+$("quizStartBtn").addEventListener("click",startQuiz);
+$("quizNextBtn").addEventListener("click",()=>{
+ if(quizIndex<quizQuestionsRound.length-1){quizIndex++;showQuizQuestion()}else showQuizResult();
+});
+drawQuizWelcome();
+</script>
+</body>
+</html>
